@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased bg-[#F4F2EE]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Ocotillo & Iron - Living Architecture. Homes that listen to the desert wind.">
+    <meta name="theme-color" content="#F4F2EE"> <!-- Mobile Chrome Blending -->
+    <title>Ocotillo & Iron | Living Architecture</title>
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- TAILWIND (CDN for Demo; Production would use CLI) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clay: '#9A8174',
+                        stone: '#8E8B82',
+                        charcoal: '#1A1918', 
+                        cream: '#F4F2EE',
+                        sage: '#8F9E94',
+                        rust: '#BC5D37',
+                        'footer-bg': '#E6E0D9'
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    fontSize: {
+                        'fluid-huge': 'clamp(3rem, 8vw, 9rem)',
+                        'fluid-display': 'clamp(2.5rem, 5vw, 6rem)',
+                        'fluid-body': 'clamp(1rem, 1.1vw, 1.25rem)',
+                    },
+                    transitionTimingFunction: {
+                        'expo': 'cubic-bezier(0.19, 1, 0.22, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --cursor-size: 20px;
+        }
+        
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: #F4F2EE;
+            color: #1A1918;
+            cursor: none; /* Custom cursor defaults */
+            overscroll-behavior: none; /* Prevents iOS bounce */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ELITE MOBILE POLISH: Remove tap highlight */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ACCESSIBILITY FOCUS */
+        *:focus-visible {
+            outline: 2px solid #BC5D37;
+            outline-offset: 4px;
+        }
+        
+        /* SHADER CANVAS layer */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* CUSTOM CURSOR */
+        .cursor-dot {
+            position: fixed;
+            top: 0; left: 0;
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            background-color: #BC5D37;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: multiply;
+            will-change: transform;
+        }
+
+        /* HIDE CURSOR ON TOUCH DEVICES (Best Practice) */
+        @media (hover: none) and (pointer: coarse) {
+            .cursor-dot { display: none; }
+            body { cursor: auto; }
+        }
+
+        /* UTILS */
+        .italic-accent {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+        
+        .img-mask {
+            overflow: hidden;
+            border-radius: 2rem;
+            transform: translateZ(0); /* Hardware acceleration */
+            will-change: transform;
+        }
+        
+        /* Lenis CSS */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+    </style>
+</head>
+<body class="selection:bg-rust selection:text-white">
+
+    <!-- BACKGROUND ENGINE -->
+    <div id="canvas-bg" aria-hidden="true"></div>
+
+    <!-- UI LAYER -->
+    <div class="cursor-dot"></div>
+
+    <!-- NAV -->
+    <nav class="fixed top-0 left-0 w-full px-6 md:px-12 py-8 flex justify-between items-center z-50 pointer-events-none text-charcoal">
+        <div class="pointer-events-auto mix-blend-multiply">
+            <a href="/" aria-label="Home" class="font-sans font-medium tracking-tight text-lg hover:text-rust transition-colors duration-300">
+                ocotillo & iron
+            </a>
+        </div>
+        <button class="pointer-events-auto magnetic-btn group flex items-center gap-3 px-6 py-3 bg-white/60 backdrop-blur-md rounded-full hover:bg-white transition-all duration-500 ease-expo shadow-sm hover:shadow-lg hover:-translate-y-1">
+            <span class="w-2 h-2 rounded-full bg-rust transition-transform duration-300 group-hover:scale-125"></span>
+            <span class="font-sans text-sm tracking-wide font-medium btn-text">Inquire</span>
+        </button>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="relative z-10 w-full">
+        
+        <!-- HERO -->
+        <header class="min-h-screen flex flex-col items-center justify-center text-center relative px-4">
+            <div class="flex flex-col items-center gap-4 relative z-10">
+                <h1 class="font-serif text-fluid-huge leading-[0.85] text-charcoal tracking-tight hero-text opacity-0 translate-y-8">
+                    <span class="block">Form Follows</span>
+                    <span class="block italic-accent text-clay">Rhythm</span>
+                </h1>
+                
+                <div class="mt-8 overflow-hidden">
+                    <p class="font-sans text-fluid-body text-stone max-w-md leading-relaxed hero-sub opacity-0 translate-y-4">
+                        Desert modernism tailored to the <br class="hidden md:block">silence of the canyon.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-12 animate-bounce opacity-40 mix-blend-multiply" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </div>
+        </header>
+
+        <!-- SECTION 1: PRESENCE -->
+        <section class="py-24 md:py-40 w-full px-4 md:px-12 max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-24 items-center">
+                <!-- Text -->
+                <article class="md:col-span-5 flex flex-col gap-8 order-2 md:order-1">
+                    <span class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-rust flex items-center gap-3">
+                        <span class="w-8 h-[1px] bg-rust"></span>01. Presence
+                    </span>
+                    <h2 class="font-serif text-fluid-display leading-[1.1] text-charcoal reveal-type">
+                        Shadows <br>
+                        <span class="italic-accent text-clay">define</span> the form.
+                    </h2>
+                    <p class="font-sans text-fluid-body text-stone leading-loose reveal-fade">
+                        We don't impose structures on the land. We carve spaces out of the light. Every wall is placed to catch the morning sun or shelter from the noon heat. It is a dialogue, not a conquest.
+                    </p>
+                </article>
+                
+                <!-- Image -->
+                <figure class="md:col-span-7 relative h-[60vh] md:h-[80vh] w-full order-1 md:order-2">
+                    <div class="img-mask w-full h-full shadow-2xl shadow-stone/20 parallax-wrap">
+                        <img src="https://images.unsplash.com/photo-1510525009512-ad7fc13eefab?q=80&w=2574&auto=format&fit=crop" 
+                             alt="Desert architecture featuring clean lines and natural light" 
+                             class="w-full h-full object-cover parallax-img scale-110"
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+                    <!-- Floater -->
+                    <div class="absolute -bottom-8 -left-8 md:-bottom-12 md:-left-12 w-24 h-24 md:w-32 md:h-32 bg-cream rounded-full flex items-center justify-center font-serif italic text-xl md:text-2xl text-rust shadow-xl z-20 parallax-fast">
+                        light
+                    </div>
+                </figure>
+            </div>
+        </section>
+
+        <!-- SECTION 2: WORKS -->
+        <section class="py-24 md:py-32 w-full px-4 md:px-12 max-w-[1600px] mx-auto">
+            <header class="mb-24 text-center md:text-left">
+                <h2 class="font-serif text-fluid-display italic-accent text-charcoal reveal-type">Selected Works</h2>
+            </header>
+
+            <!-- Work 1 -->
+            <article class="flex flex-col md:flex-row justify-end items-end gap-6 md:gap-12 mb-32 group cursor-pointer w-full">
+                <div class="img-mask w-full md:w-[45vw] h-[50vh] md:h-[65vh] relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=2670&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-[1.5s] ease-expo group-hover:scale-105" 
+                         alt="Casa Terra exterior view"
+                         loading="lazy">
+                </div>
+                <div class="w-full md:w-64 pb-4 md:pb-8">
+                    <h3 class="font-serif text-3xl md:text-4xl mb-2 group-hover:text-rust transition-colors">Casa Terra</h3>
+                    <p class="font-sans text-sm tracking-wide text-stone uppercase">Scottsdale, Arizona</p>
+                    <p class="font-sans text-base text-stone mt-4 leading-relaxed">Rammned earth walls meeting the open sky.</p>
+                </div>
+            </article>
+
+            <!-- Work 2 -->
+            <article class="flex flex-col md:flex-row justify-start items-center gap-6 md:gap-16 mb-32 group cursor-pointer w-full">
+                <div class="w-full md:w-64 pt-4 md:pt-8 text-left md:text-right order-2 md:order-1">
+                    <h3 class="font-serif text-3xl md:text-4xl mb-2 group-hover:text-rust transition-colors">The Ocotillo</h3>
+                    <p class="font-sans text-sm tracking-wide text-stone uppercase">Sedona, Arizona</p>
+                    <p class="font-sans text-base text-stone mt-4 leading-relaxed">A retreat for silence built into the red rock.</p>
+                </div>
+                <div class="img-mask w-full md:w-[35vw] aspect-[3/4] md:h-[70vh] relative order-1 md:order-2">
+                     <img src="https://images.unsplash.com/photo-1533044309907-0fa3413da946?q=80&w=2574&auto=format&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-[1.5s] ease-expo group-hover:scale-105" 
+                         alt="The Ocotillo interior detail"
+                         loading="lazy">
+                </div>
+            </article>
+
+            <!-- Work 3: Banner -->
+            <article class="img-mask w-full h-[60vh] md:h-[85vh] relative group cursor-pointer overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1469022563428-aa04fef9f5a2?q=80&w=2673&auto=format&fit=crop" 
+                     class="w-full h-full object-cover parallax-img scale-110 transition-transform duration-[2s] group-hover:scale-100" 
+                     alt="Desert Horizon landscape"
+                     loading="lazy">
+                <div class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/0 transition-colors duration-700">
+                    <h3 class="font-serif text-white text-6xl md:text-9xl italic-accent tracking-tighter translate-y-8 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 ease-expo">
+                        Desert House
+                    </h3>
+                </div>
+            </article>
+        </section>
+
+        <!-- PHILOSOPHY -->
+        <section class="py-32 md:py-48 flex justify-center items-center px-6">
+            <blockquote class="max-w-4xl text-center">
+                <p class="font-serif text-3xl md:text-6xl leading-tight text-charcoal">
+                    "We believe architecture should feel like <span class="text-rust italic-accent">warm skin</span>. It should age, patinate, and settle into the earth like a stone that has always been there."
+                </p>
+                <footer class="mt-12 flex justify-center">
+                    <div class="w-24 h-[1px] bg-clay"></div>
+                </footer>
+            </blockquote>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="relative rounded-t-[3rem] md:rounded-t-[5rem] bg-footer-bg overflow-hidden px-4 md:px-12 pt-32 pb-8 text-charcoal shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
+            
+            <div class="flex flex-col items-center justify-center text-center z-10 relative mb-32">
+                <h2 class="font-serif text-fluid-display leading-none mb-10">
+                    Let's create <br> 
+                    <span class="italic-accent text-clay">sanctuary</span>.
+                </h2>
+                
+                <a href="#" class="magnetic-btn inline-block bg-charcoal text-cream px-10 py-5 rounded-full font-sans text-lg hover:bg-rust transition-colors duration-500 shadow-xl hover:shadow-2xl hover:scale-105 transform ease-expo group">
+                    <span class="btn-text inline-block">Start a Conversation</span>
+                </a>
+            </div>
+
+            <div class="w-full flex flex-col md:flex-row justify-between items-end border-t border-charcoal/10 pt-8 font-sans text-sm tracking-wide text-charcoal/60">
+                <div class="flex gap-6 mb-4 md:mb-0">
+                    <a href="#" class="hover:text-rust transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-rust after:transition-all hover:after:w-full">Instagram</a>
+                    <a href="#" class="hover:text-rust transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-rust after:transition-all hover:after:w-full">Pinterest</a>
+                    <a href="#" class="hover:text-rust transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-rust after:transition-all hover:after:w-full">Email</a>
+                </div>
+                <div class="text-right">
+                    <p class="font-medium text-charcoal">© 2026 Ocotillo & Iron</p>
+                    <p class="italic text-clay">Phoenix, Arizona</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- DEPENDENCIES -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // --- 1. CORE ARCHITECTURE ---
+        
+        // Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            touchMultiplier: 2,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // GSAP Config
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // --- 2. ANIMATIONS & INTERACTIONS ---
+
+        // Hero Sequence
+        const heroTl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.8 } });
+        heroTl.to(".hero-text", { opacity: 1, y: 0, delay: 0.2 })
+              .to(".hero-sub", { opacity: 1, y: 0 }, "-=1.4");
+
+        // Reveal Elements on Scroll
+        const revealElements = document.querySelectorAll('.reveal-type, .reveal-fade');
+        revealElements.forEach(el => {
+            gsap.fromTo(el, 
+                { opacity: 0, y: 50 },
+                { 
+                    opacity: 1, y: 0, 
+                    duration: 1.2, 
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+
+        // Parallax Image
+        const parallaxImages = document.querySelectorAll('.parallax-img');
+        parallaxImages.forEach(img => {
+            gsap.to(img, {
+                yPercent: 15,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: img.parentElement,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        });
+        
+        // Fast floater
+        gsap.to(".parallax-fast", {
+            y: -80,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".parallax-fast",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1
+            }
+        });
+
+        // Magnetic Button Logic
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            const text = btn.querySelector('.btn-text');
+            
+            // GSAP QuickTo
+            const xTo = gsap.quickTo(btn, "x", {duration: 0.6, ease: "elastic.out(1, 0.3)"});
+            const yTo = gsap.quickTo(btn, "y", {duration: 0.6, ease: "elastic.out(1, 0.3)"});
+            const xTextTo = gsap.quickTo(text, "x", {duration: 0.6, ease: "elastic.out(1, 0.3)"});
+            const yTextTo = gsap.quickTo(text, "y", {duration: 0.6, ease: "elastic.out(1, 0.3)"});
+
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                xTo(x * 0.3);
+                yTo(y * 0.3);
+                xTextTo(x * 0.1);
+                yTextTo(y * 0.1);
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                xTo(0);
+                yTo(0);
+                xTextTo(0);
+                yTextTo(0);
+            });
+        });
+
+        // --- 3. CURSOR ENGINE ---
+        const cursor = document.querySelector('.cursor-dot');
+        const cursorX = gsap.quickTo(cursor, "x", {duration: 0.4, ease: "power3.out"});
+        const cursorY = gsap.quickTo(cursor, "y", {duration: 0.4, ease: "power3.out"});
+
+        // Only add listener if fine pointer (mouse)
+        if (window.matchMedia("(pointer: fine)").matches) {
+            window.addEventListener('mousemove', (e) => {
+                cursorX(e.clientX);
+                cursorY(e.clientY);
+            });
+
+            // Contextual Cursor Scaling
+            const hoverables = document.querySelectorAll('a, button, .group');
+            hoverables.forEach(el => {
+                el.addEventListener('mouseenter', () => gsap.to(cursor, { scale: 3, opacity: 0.5, duration: 0.3 }));
+                el.addEventListener('mouseleave', () => gsap.to(cursor, { scale: 1, opacity: 1, duration: 0.3 }));
+            });
+        }
+
+        // --- 4. SHADER BACKGROUND ---
+        const canvas = document.getElementById('canvas-bg');
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        canvas.appendChild(renderer.domElement);
+
+        const material = new THREE.ShaderMaterial({
+            uniforms: {
+                uTime: { value: 0 },
+                uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+            `,
+            fragmentShader: `
+                uniform float uTime;
+                uniform vec2 uResolution;
+                varying vec2 vUv;
+
+                float random(in vec2 st) { return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123); }
+                float noise(in vec2 st) {
+                    vec2 i = floor(st); vec2 f = fract(st);
+                    float a = random(i); float b = random(i + vec2(1.0, 0.0));
+                    float c = random(i + vec2(0.0, 1.0)); float d = random(i + vec2(1.0, 1.0));
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+                }
+                float fbm(in vec2 st) {
+                    float v = 0.0; float a = 0.5; vec2 shift = vec2(100.0);
+                    mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.50));
+                    for (int i = 0; i < 4; ++i) { 
+                        v += a * noise(st); st = rot * st * 2.0 + shift; a *= 0.5;
+                    }
+                    return v;
+                }
+                void main() {
+                    vec2 uv = vUv;
+                    uv.x *= uResolution.x / uResolution.y;
+                    float t = uTime * 0.03;
+                    float q = fbm(uv * 0.8 + vec2(t * 0.2));
+                    float r = fbm(uv * 1.5 + vec2(q + t * 0.1, q + t * 0.05));
+                    float strata = fbm(vec2(uv.x * 0.5, uv.y * 3.0 + t * 0.1) + r);
+                    
+                    vec3 colBase = vec3(0.957, 0.949, 0.933);
+                    vec3 colStone = vec3(0.91, 0.89, 0.87);
+                    vec3 colBlush = vec3(0.86, 0.81, 0.76);
+                    
+                    vec3 finalCol = mix(colBase, colStone, smoothstep(0.0, 1.0, q));
+                    finalCol = mix(finalCol, colBlush, smoothstep(0.2, 0.8, strata) * 0.5);
+                    float grain = random(uv * t) * 0.03;
+                    gl_FragColor = vec4(finalCol - grain, 1.0);
+                }
+            `
+        });
+
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+        scene.add(plane);
+
+        const clock = new THREE.Clock();
+        function animate() {
+            material.uniforms.uTime.value = clock.getElapsedTime();
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+                renderer.setSize(width, height);
+                material.uniforms.uResolution.value.set(width, height);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
